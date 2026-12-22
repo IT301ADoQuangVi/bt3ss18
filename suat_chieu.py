@@ -40,11 +40,11 @@ def add_show(shows, code, film, time_text, seats_text):
 
     show_time = check_time(time_text)
 
-    try:
-        seats = int(str(seats_text).strip())
-    except (TypeError, ValueError):
+    seat_value = str(seats_text).strip()
+    if not re.fullmatch(r"\\d+", seat_value):
         raise ValueError("Số ghế phải là số nguyên từ 0 đến 200")
-    if str(seats).strip() != str(seats_text).strip() or not 0 <= seats <= 200:
+    seats = int(seat_value)
+    if not 0 <= seats <= 200:
         raise ValueError("Số ghế phải là số nguyên từ 0 đến 200")
 
     shows.append([show_code, film_name, show_time, seats])
@@ -83,11 +83,11 @@ def sort_shows(shows, mode):
 def book(shows, code, qty_text):
     """Đặt qty vé (1 đến 10) cho suất code; trả số ghế còn lại."""
     show = find_show(shows, code)
-    try:
-        quantity = int(str(qty_text).strip())
-    except (TypeError, ValueError):
+    quantity_text = str(qty_text).strip()
+    if not re.fullmatch(r"\\d+", quantity_text):
         raise ValueError("Số vé phải từ 1 đến 10")
-    if str(quantity) != str(qty_text).strip() or not 1 <= quantity <= 10:
+    quantity = int(quantity_text)
+    if not 1 <= quantity <= 10:
         raise ValueError("Số vé phải từ 1 đến 10")
     if quantity > show[3]:
         raise ValueError(f"Suất {show[0]} chỉ còn {show[3]} ghế")
